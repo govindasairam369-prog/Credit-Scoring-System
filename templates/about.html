@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>💳 About CreditWise AI</h1>
+
+    <p class="about-text">
+        <strong>CreditWise AI</strong> is a Machine Learning-powered web application
+        that predicts whether a loan applicant is likely to have a
+        <strong>Good</strong> or <strong>Bad</strong> credit score based on
+        financial and personal information.
+    </p>
+
+    <p class="about-text">
+        The system combines data preprocessing, machine learning,
+        and a Flask web application to provide real-time
+        credit risk assessment through an intuitive user interface.
+    </p>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>📊 Model Performance Comparison</h2>
+
+    <table class="metrics-table">
+
+        <thead>
+
+            <tr>
+
+                <th>Model</th>
+                <th>Accuracy</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1 Score</th>
+                <th>ROC-AUC</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            <tr>
+
+                <td>Logistic Regression</td>
+                <td>75.50%</td>
+                <td>80.13%</td>
+                <td>86.43%</td>
+                <td>83.16%</td>
+                <td>78.54%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Decision Tree</td>
+                <td>73.00%</td>
+                <td>83.59%</td>
+                <td>76.43%</td>
+                <td>79.85%</td>
+                <td>70.71%</td>
+
+            </tr>
+
+            <tr class="best-model">
+
+                <td>⭐ Random Forest</td>
+                <td>77.50%</td>
+                <td>79.87%</td>
+                <td>90.71%</td>
+                <td>84.95%</td>
+                <td>80.95%</td>
+
+            </tr>
+
+            <tr>
+
+                <td>Gradient Boosting</td>
+                <td>75.50%</td>
+                <td>80.54%</td>
+                <td>85.71%</td>
+                <td>83.04%</td>
+                <td>81.31%</td>
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>🏆 Best Performing Model</h2>
+
+    <div class="winner-box">
+
+        <h3>🥇 Random Forest Classifier</h3>
+
+        <p>
+
+            Based on the evaluation metrics, the
+            <strong>Random Forest Classifier</strong>
+            achieved the best overall performance and was selected
+            for deployment in the CreditWise AI web application.
+
+        </p>
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <h4>Accuracy</h4>
+                <p>77.50%</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h4>Precision</h4>
+                <p>79.87%</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h4>Recall</h4>
+                <p>90.71%</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h4>F1 Score</h4>
+                <p>84.95%</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h4>ROC-AUC</h4>
+                <p>80.95%</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>📈 Model Evaluation</h2>
+
+    <div class="report-images">
+
+        <div>
+
+            <h3>Confusion Matrix</h3>
+
+            <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}" alt="Confusion Matrix">
+
+        </div>
+
+        <div>
+
+            <h3>ROC Curve</h3>
+
+            <img src="{{ url_for('static', filename='images/roc_curve.png') }}" alt="ROC Curve">
+
+        </div>
+
+    </div>
+
+</div>
+
+<br>
+
+<div class="card">
+
+    <h2>🛠️ Technology Stack</h2>
+
+    <div class="tech-grid">
+
+        <div class="tech-card">🐍 Python</div>
+
+        <div class="tech-card">🌐 Flask</div>
+
+        <div class="tech-card">🤖 Scikit-learn</div>
+
+        <div class="tech-card">🐼 Pandas</div>
+
+        <div class="tech-card">🔢 NumPy</div>
+
+        <div class="tech-card">📊 Matplotlib</div>
+
+        <div class="tech-card">💾 Joblib</div>
+
+        <div class="tech-card">🎨 HTML & CSS</div>
+
+    </div>
+
+</div>
+
+{% endblock %}

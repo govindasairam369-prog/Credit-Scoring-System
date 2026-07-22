@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if error %}
+
+<div class="danger">
+
+    <h2>Prediction Failed</h2>
+
+    <p>{{ error }}</p>
+
+</div>
+
+{% else %}
+
+<div class="result-card">
+
+    {% if prediction == "good" %}
+
+    <div class="status success">
+
+        <h1>✅ Credit Approved</h1>
+
+        <p>
+            The applicant is considered creditworthy.
+        </p>
+
+    </div>
+
+    {% else %}
+
+    <div class="status danger">
+
+        <h1>❌ Credit Rejected</h1>
+
+        <p>
+            The applicant is considered high risk.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+    <div class="result-grid">
+
+        <div class="result-box">
+
+            <h3>Prediction</h3>
+
+            <p>{{ prediction|title }}</p>
+
+        </div>
+
+        <div class="result-box">
+
+            <h3>Confidence</h3>
+
+            <p>{{ probability }}%</p>
+
+        </div>
+
+        <div class="result-box">
+
+            <h3>Risk Level</h3>
+
+            {% if prediction == "good" %}
+            <p>Low Risk</p>
+            {% else %}
+            <p>High Risk</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <a href="/predict">
+        <button>Predict Another Customer</button>
+    </a>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
